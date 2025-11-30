@@ -76,7 +76,8 @@ public class BookingServiceImpl implements BookingService {
         booking = bookingRepository.save(booking);
         return mapToDto(booking);
     }
-    
+
+
     @Override
     public BookingDto getBookingById(Long id) {
         Booking booking = bookingRepository.findById(id)
