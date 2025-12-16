@@ -1,5 +1,6 @@
 package uz.pdp.rent_car_2.dto;
 
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -20,9 +21,11 @@ public class UserCreateRequest {
     
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid email format")
+    @Column(nullable = true, unique = true)
     private String email;
     
     @NotBlank(message = "Password is required")
+    @Column(nullable = true)
     private String password;
     
     private String phone;
@@ -31,4 +34,7 @@ public class UserCreateRequest {
     
     @NotNull(message = "Role is required")
     private RoleType role;
+
+    @Column(nullable = false)
+    private String source; // "WEB" yoki "TELEGRAM"
 }

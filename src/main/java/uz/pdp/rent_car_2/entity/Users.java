@@ -26,7 +26,7 @@ public class Users {
     @Column(nullable = false, unique = true)
     private String email;
     
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String password;
     
     private String phone;
@@ -49,7 +49,10 @@ public class Users {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
-    
+
+    @Column(nullable = false)
+    private String source; // "WEB" yoki "TELEGRAM"
+
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();

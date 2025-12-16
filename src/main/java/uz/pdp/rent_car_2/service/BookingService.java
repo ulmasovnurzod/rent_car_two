@@ -16,4 +16,7 @@ public interface BookingService {
     BookingDto updateBookingStatus(Long id, BookingStatus status);
     BookingDto addRating(Long bookingId, BookingRatingRequest request);
     void cancelBooking(Long id);
-}
+    List<BookingDto> getUserBookings(Long userId);
+    boolean isCarBookedByUser(Long chatId, Long id);
+    boolean isCarCurrentlyBooked(Long id);
+    List<BookingDto> getBookingsByTelegramUserId(Long telegramUserId);}

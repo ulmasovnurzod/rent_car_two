@@ -12,4 +12,5 @@ public interface ModelService {
     List<ModelDto> getModelsByBrandId(Long brandId);
     ModelDto updateModel(Long id, ModelCreateRequest request);
     void deleteModel(Long id);
+    ModelDto findByName(String command);
 }

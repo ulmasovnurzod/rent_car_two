@@ -1,6 +1,8 @@
 package uz.pdp.rent_car_2.serviceImpl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -145,6 +147,7 @@ public class CarServiceImpl implements CarService {
     }
 
 
+
     @Override
     @Transactional
     public CarDto updateCar(Long id, CarUpdateRequest request) {
@@ -215,8 +218,8 @@ public class CarServiceImpl implements CarService {
         }
         carRepository.deleteById(id);
     }
-    
-    private CarDto mapToDto(Car car) {
+
+    public CarDto mapToDto(Car car) {
         List<ImageDto> imageDtos = car.getImages() != null
                 ? car.getImages().stream()
                 .map(img -> ImageDto.builder()
@@ -227,7 +230,7 @@ public class CarServiceImpl implements CarService {
                         .build())
                 .collect(Collectors.toList())
                 : new ArrayList<>();
-        
+
         CarFeaturesDto features = CarFeaturesDto.builder()
                 .hasAirConditioning(car.getHasAirConditioning())
                 .hasGps(car.getHasGps())
@@ -236,7 +239,7 @@ public class CarServiceImpl implements CarService {
                 .hasSunroof(car.getHasSunroof())
                 .hasLeatherSeats(car.getHasLeatherSeats())
                 .build();
-        
+
         return CarDto.builder()
                 .id(car.getId())
                 .modelId(car.getModel().getId())
@@ -259,4 +262,32 @@ public class CarServiceImpl implements CarService {
                 .features(features)
                 .build();
     }
+
+    @Override
+    public Page<CarDto> getAvailableCars(PageRequest pageRequest) {
+        Page<Car> cars = carRepository.findByIsAvailableTrue(pageRequest);
+        return cars.map(this::mapToDto);
+    }
+
+    @Override
+    public List<CarDto> getCarsByModelId(Long modelId) {
+        // Masalan, sizda carRepository mavjud bo‘lsa:
+        List<Car> cars = carRepository.findByModelIdWithAll(modelId);
+
+        // Entity → DTO ga o‘tkazish
+        return cars.stream()
+                .map(car -> CarDto.builder()
+                        .id(car.getId())
+                        .modelName(car.getModel().getName())
+                        .pricePerDay(car.getPricePerDay())
+                        .build())
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Car> findCarsByModelId(Long modelId) {
+        return carRepository.findByModelIdWithAll(modelId);
+    }
+
+
 }

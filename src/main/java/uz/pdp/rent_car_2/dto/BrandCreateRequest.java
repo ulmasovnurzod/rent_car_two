@@ -16,5 +16,6 @@ public class BrandCreateRequest {
     private String name;
     
     private String logoUrl;
+
     private String description;
 }

@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface BrandRepository extends JpaRepository<Brand, Long> {
     Optional<Brand> findByName(String name);
     Boolean existsByName(String name);
+
 }

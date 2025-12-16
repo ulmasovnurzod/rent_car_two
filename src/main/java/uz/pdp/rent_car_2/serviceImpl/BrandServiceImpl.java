@@ -72,7 +72,20 @@ public class BrandServiceImpl implements BrandService {
         }
         brandRepository.deleteById(id);
     }
-    
+
+    @Override
+    public BrandDto findByName(String command) {
+        Brand brand = brandRepository.findByName(command)
+                .orElseThrow(() -> new RuntimeException("Brand topilmadi: " + command));
+
+        return BrandDto.builder()
+                .id(brand.getId())
+                .name(brand.getName())
+                .description(brand.getDescription())
+                .logoUrl(brand.getLogoUrl())
+                .build();
+    }
+
     private BrandDto mapToDto(Brand brand) {
         return BrandDto.builder()
                 .id(brand.getId())

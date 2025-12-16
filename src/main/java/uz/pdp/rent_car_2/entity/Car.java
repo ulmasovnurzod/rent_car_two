@@ -59,7 +59,7 @@ public class Car {
     
     private Integer totalRatings = 0;
     
-    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "car", fetch = FetchType.EAGER)
     private List<CarImage> images;
     
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL)

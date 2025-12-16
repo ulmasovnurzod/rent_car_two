@@ -20,28 +20,37 @@ public class UserServiceImpl implements UserService {
     
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    
+
     @Override
     @Transactional
     public UserDto createUser(UserCreateRequest request) {
-        if (userRepository.existsByEmail(request.getEmail())) {
+        // Email mavjudligini tekshirish (agar email bo'lsa)
+        if (request.getEmail() != null && userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already exists");
         }
-        
+
+        // Password bo'sh bo'lsa, uni encode qilmasdan null qilib qo'yamiz
+        String encodedPassword = null;
+        if (request.getPassword() != null && !request.getPassword().isEmpty()) {
+            encodedPassword = passwordEncoder.encode(request.getPassword());
+        }
+
         Users user = Users.builder()
                 .fullName(request.getFullName())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .phone(request.getPhone())
+                .email(request.getEmail())          // Web foydalanuvchilar uchun
+                .password(encodedPassword)          // Telegram foydalanuvchilar password null bo'lishi mumkin
+                .phone(request.getPhone())          // Telegram foydalanuvchi uchun telefon yetarli
                 .address(request.getAddress())
                 .role(request.getRole())
                 .isActive(true)
+                .source(request.getSource())        // "WEB" yoki "TELEGRAM"
                 .build();
-        
+
         user = userRepository.save(user);
         return mapToDto(user);
     }
-    
+
+
     @Override
     public UserDto getUserById(Long id) {
         Users user = userRepository.findById(id)
@@ -106,4 +115,12 @@ public class UserServiceImpl implements UserService {
                 .isActive(user.getIsActive())
                 .build();
     }
+
+
+    @Override
+    public Users findByPhone(String phoneNumber) {
+        return (Users) userRepository.findByPhone(phoneNumber).orElse(null);
+    }
+
+
 }

@@ -28,4 +28,7 @@ public class BookingDto {
     private String notes;
     private Integer rating;
     private String review;
+    private String carBrand;
+    private String carModel;
+
 }
