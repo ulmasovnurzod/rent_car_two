@@ -24,12 +24,12 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public UserDto createUser(UserCreateRequest request) {
-        // Email mavjudligini tekshirish (agar email bo'lsa)
+
         if (request.getEmail() != null && userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already exists");
         }
 
-        // Password bo'sh bo'lsa, uni encode qilmasdan null qilib qo'yamiz
+
         String encodedPassword = null;
         if (request.getPassword() != null && !request.getPassword().isEmpty()) {
             encodedPassword = passwordEncoder.encode(request.getPassword());
@@ -37,13 +37,13 @@ public class UserServiceImpl implements UserService {
 
         Users user = Users.builder()
                 .fullName(request.getFullName())
-                .email(request.getEmail())          // Web foydalanuvchilar uchun
-                .password(encodedPassword)          // Telegram foydalanuvchilar password null bo'lishi mumkin
-                .phone(request.getPhone())          // Telegram foydalanuvchi uchun telefon yetarli
+                .email(request.getEmail())
+                .password(encodedPassword)
+                .phone(request.getPhone())
                 .address(request.getAddress())
                 .role(request.getRole())
                 .isActive(true)
-                .source(request.getSource())        // "WEB" yoki "TELEGRAM"
+                .source(request.getSource())
                 .build();
 
         user = userRepository.save(user);

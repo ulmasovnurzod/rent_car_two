@@ -25,7 +25,7 @@ public class MessageSender {
         this.telegramClient = telegramClient;
     }
 
-    /** ===================== Matn yuborish ===================== */
+
     public void sendMessage(Long chatId, String text) throws TelegramApiException {
         sendMessage(chatId, text, (ReplyKeyboardMarkup) null);
     }
@@ -48,7 +48,6 @@ public class MessageSender {
         telegramClient.execute(msg);
     }
 
-    /** ===================== Rasm yuborish ===================== */
     public void sendPhoto(Long chatId, String filePath, String caption, InlineKeyboardMarkup markup) throws TelegramApiException {
         if (filePath == null || filePath.isBlank()) {
             // Agar rasm yo‘q bo‘lsa, faqat matn yuboriladi
@@ -85,7 +84,6 @@ public class MessageSender {
         }
     }
 
-    /** ===================== Booking uchun tezkor matn ===================== */
     public void sendBookingConfirmation(Long chatId, BookingDto booking) throws TelegramApiException {
         String text = "✅ Bron muvaffaqiyatli yaratildi!\n" +
                 "🚗 Mashina: " + booking.getCarName() + "\n" +

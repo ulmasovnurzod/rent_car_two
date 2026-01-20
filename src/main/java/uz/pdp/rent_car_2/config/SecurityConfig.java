@@ -34,37 +34,29 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        // Swagger va docs - to'liq ochiq
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         
-                        // Auth endpoints - ochiq
                         .requestMatchers("/api/auth/**").permitAll()
                         
-                        // Cars - ko'rish uchun ochiq
                         .requestMatchers(HttpMethod.GET, "/api/cars/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/cars/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.PUT, "/api/cars/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.DELETE, "/api/cars/**").hasRole("ADMIN")
                         
-                        // Brands - ko'rish uchun ochiq
                         .requestMatchers(HttpMethod.GET, "/api/brands/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/brands/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.PUT, "/api/brands/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.DELETE, "/api/brands/**").hasRole("ADMIN")
                         
-                        // Models - ko'rish uchun ochiq
                         .requestMatchers(HttpMethod.GET, "/api/models/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/models/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.PUT, "/api/models/**").hasAnyRole("ADMIN", "MANAGER")
                         .requestMatchers(HttpMethod.DELETE, "/api/models/**").hasRole("ADMIN")
                         
-                        // Bookings - authentication kerak
                         .requestMatchers("/api/bookings/**").authenticated()
                         
-                        // Users - faqat admin
                         .requestMatchers("/api/users/**").hasRole("ADMIN")
                         
-                        // Boshqa hamma narsa authenticated bo'lishi kerak
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session

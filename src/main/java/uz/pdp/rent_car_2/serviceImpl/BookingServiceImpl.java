@@ -47,7 +47,6 @@ public class BookingServiceImpl implements BookingService {
             throw new RuntimeException("Return date must be after pickup date");
         }
 
-        // ENG MUHIM QATOR
         validateCarAvailability(
                 request.getCarId(),
                 request.getPickupDate(),
@@ -216,7 +215,6 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public boolean isCarBookedByUser(Long userId, Long carId) {
-        // User allaqachon faol bron qilgan mashinani tekshiradi
         List<Booking> bookings = bookingRepository.findByUserIdAndCarId(userId, carId);
         for (Booking b : bookings) {
             if (b.getStatus() != BookingStatus.CANCELLED && b.getStatus() != BookingStatus.COMPLETED) {

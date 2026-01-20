@@ -50,14 +50,13 @@ public class UserActionService {
     }
 
     public void showCars(Long chatId, Long modelId, Map<Long, String> userStates, Map<String, Object> tempData) throws TelegramApiException {
-        // Modelga tegishli mashinalarni olish
+
         List<Car> cars = carService.findCarsByModelId(modelId);
         if (cars.isEmpty()) {
             sender.sendMessage(chatId, "Bu modelga mashinalar topilmadi ❌");
             return;
         }
 
-        // Foydalanuvchi oldin tanlagan sanalarni olish
         LocalDate pickupDate = (LocalDate) tempData.get(chatId + "_pickupDate");
         LocalDate returnDate = (LocalDate) tempData.get(chatId + "_returnDate");
         if (pickupDate == null) pickupDate = LocalDate.now();
@@ -95,15 +94,13 @@ public class UserActionService {
                 }
             }
 
-            // Har doim bron qilish tugmasi bo‘lsin
             InlineKeyboardMarkup keyboard = keyboardFactory.createCarBookingButtonWithId(
                     c.getId(),
                     userId,
-                    null,  // bookingId hali yo‘q
-                    true   // har doim tugma ko‘rsatiladi
+                    null,
+                    true
             );
 
-            // Rasm mavjud bo‘lsa yuborish
             String image = c.getImages().isEmpty() ? null : c.getImages().get(0).getImageUrl();
             sender.sendPhoto(chatId, image, text.toString(), keyboard);
         }
@@ -112,9 +109,7 @@ public class UserActionService {
     }
 
 
-
     public void showMyBookings(Long chatId) throws TelegramApiException {
-        // Telegram foydalanuvchini olish
         TelegramUser telegramUser = telegramUserService.findByChatId(chatId);
 
         if (telegramUser == null) {
@@ -122,7 +117,6 @@ public class UserActionService {
             return;
         }
 
-        // Foydalanuvchiga tegishli bronlar
         List<BookingDto> bookings = bookingService.getBookingsByTelegramUserId(chatId);
 
         if (bookings.isEmpty()) {
@@ -141,12 +135,11 @@ public class UserActionService {
 
             InlineKeyboardMarkup keyboard;
 
-            // Agar bron CANCELLED bo'lsa, tugma ko'rsatilmaydi
             if (booking.getStatus() == BookingStatus.CANCELLED) {
                 text += "\n❌ Bron bekor qilingan";
-                keyboard = null; // tugma yo'q
+                keyboard = null;
             } else {
-                // Bekor qilish tugmasi
+
                 keyboard = keyboardFactory.createCancelBookingKeyboard(booking.getId());
             }
 
@@ -155,12 +148,10 @@ public class UserActionService {
     }
 
     public void cancelBooking(Long chatId, Long bookingId) throws TelegramApiException {
-        // Bronni CANCELLED holatiga o‘tkazish
         bookingService.cancelBooking(bookingId);
 
         sender.sendMessage(chatId, "❌ Bron bekor qilindi");
 
-        // Yangilangan bronlar ro‘yxatini ko‘rsatish
         showMyBookings(chatId);
     }
 

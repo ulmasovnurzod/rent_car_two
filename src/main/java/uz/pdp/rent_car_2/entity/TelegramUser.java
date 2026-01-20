@@ -25,7 +25,7 @@ public class TelegramUser {
     private String phoneNumber;
 
     @Column(name = "user_id")
-    private Long userId;  // ixtiyoriy bog‘lanish
+    private Long userId;
 
     private String firstName;
     private String lastName;
